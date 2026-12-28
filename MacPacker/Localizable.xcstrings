@@ -9071,6 +9071,78 @@
         }
       }
     },
+    "archiveSidebarAppsCantUpdate": {
+      "comment": "Below “The Applications folder can’t be a favorite”: the reason, and what to do instead. Keep it clear that macOS sets this limit, not MacPacker: apps that any archiver extracts into that folder can’t update themselves, apps that the user drags there in Finder can. “There” is that folder, and the placeholder is its name as macOS shows it: the app is dragged from the archive's window to that folder in a Finder window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS won’t let apps update if you extract them there. Drag them to the %@ folder in Finder instead."
+          }
+        }
+      }
+    },
+    "archiveSidebarCantBeFavorite": {
+      "comment": "Title of the message shown when the Applications folder is added to the favorites in the archive sidebar. The placeholder is the folder's name as macOS shows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %@ folder can’t be a favorite"
+          }
+        }
+      }
+    },
+    "archiveSidebarExtractTo": {
+      "comment": "Section heading above favorite destination folders in the archive sidebar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extract To"
+          }
+        }
+      }
+    },
+    "archiveSidebarHide": {
+      "comment": "View menu item to hide the sidebar of favorite extraction folders.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Sidebar"
+          }
+        }
+      }
+    },
+    "archiveSidebarRemove": {
+      "comment": "Removes a favorite from the sidebar, leaving the folder on disk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Sidebar"
+          }
+        }
+      }
+    },
+    "archiveSidebarShow": {
+      "comment": "View menu item to show the sidebar of favorite extraction folders.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Sidebar"
+          }
+        }
+      }
+    },
     "archiveTestChecksumMismatch": {
       "comment": "Progress window, under \"Damaged: <archive>\" after a test, when the checksum the archive keeps of itself (of the whole archive, or of its table of contents) no longer matches: part of it changed after it was made. Its files can still read, so this says why it counts as damaged.",
       "extractionState": "manual",
@@ -23418,6 +23490,18 @@
         }
       }
     },
+    "commonShowInFinder": {
+      "comment": "Reveals the selected folder in Finder. Keep Finder untranslated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in Finder"
+          }
+        }
+      }
+    },
     "commonStart": {
       "comment": "A section of the start page of an empty window.",
       "extractionState": "manual",
@@ -36806,6 +36890,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "在選單列顯示"
+          }
+        }
+      }
+    },
+    "settingsSidebar": {
+      "comment": "Settings tab for choosing the favorite extraction folders shown in archive windows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidebar"
+          }
+        }
+      }
+    },
+    "settingsSidebarOtherFolders": {
+      "comment": "Label beside the list of additional folders the user chose for the archive sidebar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other folders"
+          }
+        }
+      }
+    },
+    "settingsSidebarStandardFolders": {
+      "comment": "Label beside checkboxes for built-in destinations such as Desktop and Downloads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard folders"
           }
         }
       }
