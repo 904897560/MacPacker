@@ -55,7 +55,7 @@ extension AllCoreTests {
 
         // MARK: Info
 
-        private static let commentedRAR = Bundle.module.url(
+        private nonisolated static let commentedRAR = Bundle.module.url(
             forResource: "inspector-comment", withExtension: "rar", subdirectory: "TestArchives/rar"
         )
 
