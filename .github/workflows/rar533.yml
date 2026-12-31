@@ -1,13 +1,13 @@
 name: RAR533 unsigned verification
 on:
   push:
-    branches: [ci/rar533]
+    branches: [ci/rar533-alt]
 permissions:
   contents: read
 jobs:
   build:
     if: github.repository == '904897560/MacPacker'
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
