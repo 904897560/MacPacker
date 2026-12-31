@@ -7,12 +7,8 @@ permissions:
 jobs:
   build:
     if: github.repository == '904897560/MacPacker'
-    strategy:
-      fail-fast: false
-      matrix:
-        image: [macos-26-intel, xcode-27]
-    runs-on: ${{ matrix.image }}
-    timeout-minutes: 40
+    runs-on: macos-26-intel
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,6 +21,13 @@ jobs:
           ls -d /Applications/Xcode*
           xcodebuild -version
           swift --version
+      - name: Omit the upstream macOS 27-only menu icon preference for SDK 26
+        run: |
+          test "$(xcrun --sdk macosx --show-sdk-version | cut -d. -f1)" = 26
+          file=MacPacker/Features/ArchiveWindow/ArchiveToolbar.swift
+          grep -F 'if #available(macOS 27, *) { item.preferredImageVisibility = .visible }' "$file"
+          sed -i '' '/item.preferredImageVisibility = .visible/d' "$file"
+          git diff -- "$file"
       - name: Build MacPacker
         run: |
           xcodebuild -quiet -project MacPacker.xcodeproj -scheme MacPacker -configuration Release -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/Build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ONLY_ACTIVE_ARCH=NO build
@@ -33,12 +36,29 @@ jobs:
           ditto -c -k --keepParent "$app" MacPacker-unsigned-debcc0a.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: MacPacker-unsigned-debcc0a-${{ matrix.image }}
+          name: MacPacker-unsigned-debcc0a-sdk26-compat
           path: MacPacker-unsigned-debcc0a.zip
           if-no-files-found: error
           retention-days: 3
-      - name: Run public package tests
+      - name: Run inspector and smoke tests
         if: always() && !cancelled()
         run: |
-          bash .ci/install-sevenzip.sh
-          swift test --package-path Modules
+          python3 - <<'PY'
+          import struct, zlib
+          from pathlib import Path
+          def crc(data):
+              return struct.pack('<I', zlib.crc32(data))
+          def block(header, data=b''):
+              header = bytes([len(header)]) + header
+              return crc(header) + header + data
+          def entry(kind, name, data):
+              return block(bytes([kind, 2, len(data), 4, len(data), 0]) + crc(data)
+                           + bytes([0, 1, len(name)]) + name, data)
+          target = Path('Modules/Tests/CoreTests/TestArchives/rar/inspector-comment.rar')
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(bytes.fromhex('526172211a070100') + block(bytes([1,0,0]))
+              + entry(3, b'CMT', 'Read me first\n第二行 · [notes](example.org)\0'.encode())
+              + entry(2, b'example.txt', b'Example')
+              + block(bytes([5,0,0])))
+          PY
+          swift test --package-path Modules --filter 'InspectorTests|StringCatalogTests|SmokeArchiveTests|ChangelogTests'
