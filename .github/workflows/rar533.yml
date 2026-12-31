@@ -7,7 +7,11 @@ permissions:
 jobs:
   build:
     if: github.repository == '904897560/MacPacker'
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.image }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
@@ -19,8 +23,6 @@ jobs:
           git rev-parse HEAD
           git submodule update --init --recursive Modules/Sources/CSevenZip/vendor/7zip Modules/Sources/XADMaster/XADMaster
           ls -d /Applications/Xcode*
-          latest=$(ls -d /Applications/Xcode_[0-9]*.app | grep -Ei '/Xcode_[0-9.]+\.app$' | sort -V | tail -1)
-          if [[ -n "$latest" ]]; then sudo xcode-select -s "$latest/Contents/Developer"; fi
           xcodebuild -version
           swift --version
       - name: Build MacPacker
@@ -31,7 +33,7 @@ jobs:
           ditto -c -k --keepParent "$app" MacPacker-unsigned-debcc0a.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: MacPacker-unsigned-debcc0a
+          name: MacPacker-unsigned-debcc0a-${{ matrix.image }}
           path: MacPacker-unsigned-debcc0a.zip
           if-no-files-found: error
           retention-days: 3
